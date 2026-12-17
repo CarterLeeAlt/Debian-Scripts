@@ -44,7 +44,7 @@ die() { log FAIL "$*" >&2; exit 1; }
 usage() {
     cat <<'HELP'
 InstallNET — prepare a Debian/Ubuntu reinstall or write a raw disk image
-Usage: bash DD-InstallNET-DebianUbuntu.sh [options]
+Usage: bash InstallNET_Debian_Ubuntu.sh [options]
 
 Target (choose one, default Debian 13):
   -debian, --debian [11|12|13|bullseye|bookworm|trixie]
