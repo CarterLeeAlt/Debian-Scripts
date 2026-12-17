@@ -69,7 +69,7 @@ bash InstallNET_Debian_Ubuntu.sh --image 'https://example.com/disk.raw.gz'
 自解压单文件安装包，用于部署 PQS 落地机 IP 巡检换 IP 与 Realm 端口转发管理（安装到 `/opt/pqs-manager`，配置 `pqs-monitor.service` 与 `pqs-realm.service`）。安装要求 `root`、`systemd`、固定路径 `/usr/bin/python3` 为 3.11 或更新版本，以及 `ss` 和 `flock`（首次自动下载 Realm 时还需 `curl`）。
 
 ```bash
-# 打开交互式安装 / 卸载菜单（已安装时会直接打开管理菜单，后续也可直接运行 pqs）
+# 打开交互式菜单（已安装且有更新时选择「原地升级」，日常管理可直接运行 pqs）
 bash PQS_Manager.sh
 
 # 查看帮助
@@ -78,10 +78,15 @@ bash PQS_Manager.sh --help
 # 无交互安装（首次从标准输入读取两行：第 1 行为查询 IP 网址，第 2 行为更换 IP 网址）
 printf '%s\n%s\n' 'https://example.com/show-ip' 'https://example.com/change-ip' | bash PQS_Manager.sh install --non-interactive
 
+# 已安装主机原地升级（以 root 运行，无须输入接口网址）
+bash PQS_Manager.sh install --non-interactive
+
 # 无交互卸载：会跳过确认并删除整个 /opt/pqs-manager（含 config.json、realm.toml、data.db），操作前请先备份
 # 加 --keep-realm 可保留 /usr/local/bin/realm
 bash PQS_Manager.sh uninstall --non-interactive
 ```
+
+原地升级保留 `/opt/pqs-manager` 中的 `config.json`、`data.db` 及其 SQLite 辅助文件、`realm.toml` 和 `realm` 链接，同时保留 `/usr/local/bin/realm`。管理程序或服务单元有变化时重启 `pqs-monitor.service`。若旧版 `pqs` 菜单仍打开，升级后请退出并重新运行 `pqs`。
 
 ### Disable_IPv6_DNS_DNSProxy.sh
 
