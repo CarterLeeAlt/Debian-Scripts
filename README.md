@@ -1,4 +1,4 @@
-# Collected-Scripts
+# Debian-Scripts
 
 自用 Debian / Ubuntu / Proxmox VE 运维脚本与工具集合。
 
@@ -48,7 +48,7 @@ bash InstallNET_Debian_Ubuntu.sh --help
 
 # 远程下载并重装示例（海外主机可直接去掉 https://gh-proxy.com/ 前缀；省略 --password 将自动生成 16 位随机强密码，如需自定义可附加 --password 或 --ssh-key）
 wget -qO InstallNET_Debian_Ubuntu.sh \
-  'https://gh-proxy.com/https://raw.githubusercontent.com/CarterLeeAlt/Collected-Scripts/main/InstallNET_Debian_Ubuntu.sh' \
+  'https://gh-proxy.com/https://raw.githubusercontent.com/CarterLeeAlt/Debian-Scripts/main/InstallNET_Debian_Ubuntu.sh' \
 && bash InstallNET_Debian_Ubuntu.sh \
   --debian 12 \
   --hostname 'vmserver' \
